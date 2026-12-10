@@ -48,3 +48,10 @@
     <p class="text-sm text-slate-500"><%= t(".no_expenses") %></p>
   <% end %>
 </div>
+
+<div class="mt-8 card">
+  <h2 class="mb-4 text-lg font-semibold"><%= t(".monthly") %></h2>
+  <%= line_chart @monthly, height: "280px", prefix: "$", thousands: ",", decimal: ".", round: 2,
+        discrete: true, curve: true, points: true,
+        colors: ["#10b981", "#f43f5e"] %>
+</div>

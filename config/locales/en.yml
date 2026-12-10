@@ -11,6 +11,7 @@ en:
       no_expenses: "No expenses recorded this month yet."
       no_budget: "You haven't set a budget for this month yet."
       define_budget: "Set budget"
+      monthly: "Income and expenses, last 6 months"
   default_categories:
     expense:
       food: "Food"
