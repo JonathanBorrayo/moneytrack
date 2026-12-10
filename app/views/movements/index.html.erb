@@ -2,6 +2,19 @@
   <h1 class="text-2xl font-semibold"><%= t(".title") %></h1>
   <%= link_to t(".new"), new_movement_path, class: "rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700" %>
 </div>
+<div class="mb-6 flex flex-wrap items-end gap-3">
+  <%= link_to "←", movements_path(month: @month.prev_month.strftime("%Y-%m"), category_id: params[:category_id]),
+        class: "rounded-lg px-3 py-2 hover:bg-slate-100" %>
+  <%= form_with url: movements_path, method: :get, class: "flex flex-wrap items-end gap-3" do |f| %>
+    <%= f.month_field :month, value: @month.strftime("%Y-%m"), class: "input w-auto" %>
+    <%= f.select :category_id,
+          options_from_collection_for_select(current_user.categories.order(:kind, :name), :id, :display_name, params[:category_id]),
+          { include_blank: t(".all_categories") }, class: "input w-auto" %>
+    <%= f.submit t(".filter"), name: nil, class: "btn-primary w-auto" %>
+  <% end %>
+  <%= link_to "→", movements_path(month: @month.next_month.strftime("%Y-%m"), category_id: params[:category_id]),
+        class: "rounded-lg px-3 py-2 hover:bg-slate-100" %>
+</div>
 <div class="card divide-y divide-slate-100 p-0">
   <% @movements.each do |m| %>
     <div class="flex items-center justify-between px-6 py-4">

@@ -37,7 +37,9 @@ es:
     index:
       title: "Movimientos"
       new: "Nuevo movimiento"
-      empty: "Aún no tienes movimientos."
+      empty: "No hay movimientos con estos filtros."
+      all_categories: "Todas las categorías"
+      filter: "Filtrar"
       edit: "Editar"
       delete: "Eliminar"
       confirm: "¿Seguro que quieres eliminar este movimiento?"
