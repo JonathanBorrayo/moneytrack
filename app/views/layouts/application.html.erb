@@ -23,13 +23,17 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <main class="container mx-auto mt-28 px-5 flex">
+  <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
+    <nav class="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
+      <%= link_to "MoneyTrack", root_path, class: "text-lg font-semibold" %>
+      <div class="text-sm text-slate-500">
+        <%= link_to "ES", url_for(locale: :es) %> · <%= link_to "EN", url_for(locale: :en) %>
+      </div>
+    </nav>
+    <main class="mx-auto max-w-5xl px-5 py-10">
+      <% if notice %><p class="mb-6 rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-800"><%= notice %></p><% end %>
+      <% if alert %><p class="mb-6 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800"><%= alert %></p><% end %>
       <%= yield %>
     </main>
-    <nav>
-      <%= link_to "Español", url_for(locale: :es) %> ·
-      <%= link_to "English", url_for(locale: :en) %>
-    </nav>
   </body>
 </html>

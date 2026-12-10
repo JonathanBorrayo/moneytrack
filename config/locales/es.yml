@@ -1,5 +1,23 @@
 es:
   dashboard:
     show:
-      greeting: "Hola, %{email}"
+      greeting: "Hola, %{name}"
+      income: "Ingresos"
+      expenses: "Gastos"
+      balance: "Balance"
       sign_out: "Cerrar sesión"
+  default_categories:
+    expense: ["Comida", "Transporte", "Vivienda", "Servicios", "Salud", "Entretenimiento", "Otros gastos"]
+    income: ["Salario", "Ventas", "Otros ingresos"]
+  activerecord:
+    attributes:
+      user:
+        name: "Nombre"
+  number:
+    currency:
+      format:
+        unit: "$"
+        format: "%u%n"
+        separator: "."
+        delimiter: ","
+        precision: 2

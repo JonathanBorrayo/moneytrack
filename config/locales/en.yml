@@ -1,5 +1,15 @@
 en:
   dashboard:
     show:
-      greeting: "Hi, %{email}"
+      greeting: "Hi, %{name}"
+      income: "Income"
+      expenses: "Expenses"
+      balance: "Balance"
       sign_out: "Sign out"
+  default_categories:
+    expense: ["Food", "Transport", "Housing", "Utilities", "Health", "Entertainment", "Other expenses"]
+    income: ["Salary", "Sales", "Other income"]
+  activerecord:
+    attributes:
+      user:
+        name: "Name"

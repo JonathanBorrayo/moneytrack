@@ -1,2 +1,23 @@
-<h1><%= t(".greeting", email: current_user.email) %></h1>
-<%= button_to t(".sign_out"), destroy_user_session_path, method: :delete %>
+<div class="flex items-center justify-between">
+  <div>
+    <h1 class="text-2xl font-semibold"><%= t(".greeting", name: current_user.name) %></h1>
+    <p class="mt-1 text-sm text-slate-500"><%= l(Date.current, format: "%B %Y").capitalize %></p>
+  </div>
+  <%= button_to t(".sign_out"), destroy_user_session_path, method: :delete,
+        class: "cursor-pointer rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-100" %>
+</div>
+
+<div class="mt-8 grid gap-4 sm:grid-cols-3">
+  <div class="card">
+    <p class="text-sm text-slate-500"><%= t(".income") %></p>
+    <p class="mt-2 text-2xl font-semibold text-emerald-600"><%= number_to_currency(@income) %></p>
+  </div>
+  <div class="card">
+    <p class="text-sm text-slate-500"><%= t(".expenses") %></p>
+    <p class="mt-2 text-2xl font-semibold text-rose-600"><%= number_to_currency(@expenses) %></p>
+  </div>
+  <div class="card">
+    <p class="text-sm text-slate-500"><%= t(".balance") %></p>
+    <p class="mt-2 text-2xl font-semibold"><%= number_to_currency(@balance) %></p>
+  </div>
+</div>

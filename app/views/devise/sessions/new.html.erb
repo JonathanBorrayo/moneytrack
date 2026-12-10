@@ -1,0 +1,20 @@
+<div class="mx-auto max-w-sm">
+  <h1 class="mb-6 text-2xl font-semibold"><%= t(".sign_in") %></h1>
+  <div class="card">
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "space-y-4" }) do |f| %>
+      <div>
+        <%= f.label :email, class: "label" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "input" %>
+      </div>
+      <div>
+        <%= f.label :password, class: "label" %>
+        <%= f.password_field :password, autocomplete: "current-password", class: "input" %>
+      </div>
+      <label class="flex items-center gap-2 text-sm text-slate-600">
+        <%= f.check_box :remember_me %> <%= t("activerecord.attributes.user.remember_me") %>
+      </label>
+      <%= f.submit t(".sign_in"), class: "btn-primary" %>
+    <% end %>
+  </div>
+  <div class="mt-6 space-y-2 text-center text-sm"><%= render "devise/shared/links" %></div>
+</div>
