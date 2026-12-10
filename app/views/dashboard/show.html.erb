@@ -1,7 +1,14 @@
 <div class="flex items-center justify-between">
   <div>
     <h1 class="text-2xl font-semibold"><%= t(".greeting", name: current_user.name) %></h1>
-    <p class="mt-1 text-sm text-slate-500"><%= l(Date.current, format: "%B %Y").capitalize %></p>
+        <div class="mt-1 flex items-center gap-2 text-sm text-slate-500">
+          <%= link_to "←", root_path(month: @month.prev_month.strftime("%Y-%m")), class: "rounded px-2 hover:bg-slate-100" %>
+          <span><%= l(@month, format: "%B %Y").capitalize %></span>
+          <%= link_to "→", root_path(month: @month.next_month.strftime("%Y-%m")), class: "rounded px-2 hover:bg-slate-100" %>
+          <% unless @month.beginning_of_month == Date.current.beginning_of_month %>
+            <%= link_to t(".today"), root_path, class: "link ml-2" %>
+          <% end %>
+        </div>
   </div>
   <%= button_to t(".sign_out"), destroy_user_session_path, method: :delete,
         class: "cursor-pointer rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-100" %>
@@ -25,7 +32,7 @@
 <div class="mt-8 card">
   <div class="mb-4 flex items-center justify-between">
     <h2 class="text-lg font-semibold"><%= t(".budget_title") %></h2>
-    <%= link_to t(".define_budget"), budgets_path, class: "link text-sm" %>
+    <%= link_to t(".define_budget"), budgets_path(month: @month.strftime("%Y-%m")), class: "link text-sm" %>
   </div>
   <% if @budgets.any? %>
     <div class="space-y-5">
@@ -52,6 +59,6 @@
 <div class="mt-8 card">
   <h2 class="mb-4 text-lg font-semibold"><%= t(".monthly") %></h2>
   <%= line_chart @monthly, height: "280px", prefix: "$", thousands: ",", decimal: ".", round: 2,
-        discrete: true, curve: true, points: true,
+        discrete: true, curve: false, points: true,
         colors: ["#10b981", "#f43f5e"] %>
 </div>

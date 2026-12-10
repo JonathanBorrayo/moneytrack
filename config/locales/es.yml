@@ -12,6 +12,7 @@ es:
       no_budget: "Aún no defines tu presupuesto de este mes."
       define_budget: "Definir presupuesto"
       monthly: "Ingresos y gastos de los últimos 6 meses"
+      today: "Ir al mes actual"
   default_categories:
     expense:
       food: "Comida"

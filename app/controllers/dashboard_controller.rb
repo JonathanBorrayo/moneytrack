@@ -1,20 +1,21 @@
 class DashboardController < ApplicationController
   def show
-    movements = current_user.movements.in_month(Date.current)
+    @month = selected_month
+    movements = current_user.movements.in_month(@month)
     @income = movements.income.sum(:amount)
     @expenses = movements.expense.sum(:amount)
     @balance = @income - @expenses
     @expenses_by_category = expenses_by_category(movements)
     @monthly = monthly_evolution
-    @budgets = current_user.budgets.for_month(Date.current).includes(:category).order(:category_id)
+    @budgets = current_user.budgets.for_month(@month).includes(:category).order(:category_id)
   end
 
   private
 
   def monthly_evolution
-    months = (0..5).map { |i| Date.current.beginning_of_month << (5 - i) }
+    months = (0..5).map { |i| @month.beginning_of_month << (5 - i) }
     totals = current_user.movements
-      .where(occurred_on: months.first..Date.current.end_of_month)
+      .where(occurred_on: months.first..@month.end_of_month)
       .group(:kind, Arel.sql("DATE_TRUNC('month', occurred_on)::date"))
       .sum(:amount)
 
