@@ -21,5 +21,5 @@ class Movement < ApplicationRecord
 
   def category_belongs_to_user
     errors.add(:category, :invalid) if category && category.user_id != user_id
-  end  
+  end
 end

@@ -1,5 +1,5 @@
 class BudgetsController < ApplicationController
-  before_action :set_budget, only: [:edit, :update, :destroy]
+  before_action :set_budget, only: [ :edit, :update, :destroy ]
 
   def index
     @month = selected_month

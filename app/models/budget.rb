@@ -6,7 +6,7 @@ class Budget < ApplicationRecord
 
   validates :amount, numericality: { greater_than: 0 }
   validates :month, presence: true
-  validates :category_id, uniqueness: { scope: [:user_id, :month] }
+  validates :category_id, uniqueness: { scope: [ :user_id, :month ] }
   validate :category_is_own_expense
 
   scope :for_month, ->(date) { where(month: date.beginning_of_month) }

@@ -1,6 +1,6 @@
 class MovementsController < ApplicationController
-  before_action :set_movement, only: [:edit, :update, :destroy]
-  
+  before_action :set_movement, only: [ :edit, :update, :destroy ]
+
   def index
     @month = selected_month
     @movements = current_user.movements.includes(:category).in_month(@month).recent

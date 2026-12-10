@@ -8,6 +8,6 @@ class CreateBudgets < ActiveRecord::Migration[8.1]
 
       t.timestamps
     end
-    add_index :budgets, [:user_id, :category_id, :month], unique: true, nulls_not_distinct: true
+    add_index :budgets, [ :user_id, :category_id, :month ], unique: true, nulls_not_distinct: true
   end
 end

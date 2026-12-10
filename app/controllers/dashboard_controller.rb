@@ -22,7 +22,7 @@ class DashboardController < ApplicationController
     %w[income expense].map do |kind|
       {
         name: t("kinds.#{kind}"),
-        data: months.map { |month| [l(month, format: "%b %Y"), totals[[kind, month]] || 0] }
+        data: months.map { |month| [ l(month, format: "%b %Y"), totals[[ kind, month ]] || 0 ] }
       }
     end
   end
@@ -30,6 +30,6 @@ class DashboardController < ApplicationController
   def expenses_by_category(movements)
     totals = movements.expense.group(:category_id).sum(:amount)
     categories = current_user.categories.where(id: totals.keys).index_by(&:id)
-    totals.map { |id, total| [categories[id].display_name, total] }.sort_by { |_, total| -total }
+    totals.map { |id, total| [ categories[id].display_name, total ] }.sort_by { |_, total| -total }
   end
 end
