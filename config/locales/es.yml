@@ -1,0 +1,5 @@
+es:
+  dashboard:
+    show:
+      greeting: "Hola, %{email}"
+      sign_out: "Cerrar sesión"
