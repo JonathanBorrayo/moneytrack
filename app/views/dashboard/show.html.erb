@@ -43,20 +43,22 @@
   <% end %>
 </div>
 
-<div class="mt-8 card">
-  <h2 class="mb-4 text-lg font-semibold"><%= t(".by_category") %></h2>
-  <% if @expenses_by_category.any? %>
-    <%= pie_chart @expenses_by_category, donut: true, legend: "bottom", height: "280px",
-          prefix: "$", thousands: ",", decimal: ".", round: 2, zeros: true,
-          colors: ["#7FD1C1", "#38BDF8", "#FB7185", "#C084FC", "#FBBF24", "#2DD4BF", "#F472B6", "#94A3B8"] %>
-  <% else %>
-    <p class="text-sm text-slate-500"><%= t(".no_expenses") %></p>
-  <% end %>
-</div>
+<div class="mt-8 grid gap-4 lg:grid-cols-2">
+  <div class="card">
+    <h2 class="mb-4 text-lg font-semibold"><%= t(".by_category") %></h2>
+    <% if @expenses_by_category.any? %>
+      <%= pie_chart @expenses_by_category, donut: true, legend: "bottom", height: "280px",
+            prefix: "$", thousands: ",", decimal: ".", round: 2, zeros: true,
+            colors: ["#7FD1C1", "#38BDF8", "#FB7185", "#C084FC", "#FBBF24", "#2DD4BF", "#F472B6", "#94A3B8"] %>
+    <% else %>
+      <p class="text-sm text-slate-500"><%= t(".no_expenses") %></p>
+    <% end %>
+  </div>
 
-<div class="mt-8 card">
-  <h2 class="mb-4 text-lg font-semibold"><%= t(".monthly") %></h2>
-  <%= line_chart @monthly, height: "280px", prefix: "$", thousands: ",", decimal: ".", round: 2,
-        discrete: true, curve: false, points: true,
-        colors: ["#4ADE80", "#FB7185"] %>
+  <div class="card">
+    <h2 class="mb-4 text-lg font-semibold"><%= t(".monthly") %></h2>
+    <%= line_chart @monthly, height: "280px", prefix: "$", thousands: ",", decimal: ".", round: 2,
+          discrete: true, curve: false, points: true,
+          colors: ["#4ADE80", "#FB7185"] %>
+  </div>
 </div>
