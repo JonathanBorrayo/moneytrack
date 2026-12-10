@@ -13,3 +13,23 @@ en:
     attributes:
       user:
         name: "Name"
+      movement:
+        category: "Category"
+        category_id: "Category"
+        amount: "Amount"
+        occurred_on: "Date"
+        note: "Note"
+  movements:
+    index:
+      title: "Movements"
+      new: "New movement"
+      empty: "You have no movements yet."
+    new:
+      title: "New movement"
+      choose: "Choose a category"
+      save: "Save"
+    create:
+      created: "Movement saved."
+  kinds:
+    expense: "Expenses"
+    income: "Income"

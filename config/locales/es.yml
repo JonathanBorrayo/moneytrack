@@ -13,6 +13,12 @@ es:
     attributes:
       user:
         name: "Nombre"
+      movement:
+        category: "Categoría"
+        category_id: "Categoría"
+        amount: "Monto"
+        occurred_on: "Fecha"
+        note: "Nota"
   number:
     currency:
       format:
@@ -21,3 +27,17 @@ es:
         separator: "."
         delimiter: ","
         precision: 2
+  movements:
+    index:
+      title: "Movimientos"
+      new: "Nuevo movimiento"
+      empty: "Aún no tienes movimientos."
+    new:
+      title: "Nuevo movimiento"
+      choose: "Elige una categoría"
+      save: "Guardar"
+    create:
+      created: "Movimiento guardado."
+  kinds:
+    expense: "Gastos"
+    income: "Ingresos"

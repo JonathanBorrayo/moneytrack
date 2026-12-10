@@ -1,0 +1,20 @@
+<div class="mb-6 flex items-center justify-between">
+  <h1 class="text-2xl font-semibold"><%= t(".title") %></h1>
+  <%= link_to t(".new"), new_movement_path, class: "rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700" %>
+</div>
+<div class="card divide-y divide-slate-100 p-0">
+  <% @movements.each do |m| %>
+    <div class="flex items-center justify-between px-6 py-4">
+      <div>
+        <p class="font-medium"><%= m.category.name %></p>
+        <p class="text-sm text-slate-500"><%= l(m.occurred_on, format: :long) %><%= " · #{m.note}" if m.note.present? %></p>
+      </div>
+      <p class="font-semibold <%= m.income? ? "text-emerald-600" : "text-rose-600" %>">
+        <%= m.income? ? "+" : "−" %><%= number_to_currency(m.amount) %>
+      </p>
+    </div>
+  <% end %>
+  <% if @movements.empty? %>
+    <p class="px-6 py-10 text-center text-sm text-slate-500"><%= t(".empty") %></p>
+  <% end %>
+</div>
