@@ -12,8 +12,10 @@ class User < ApplicationRecord
   private
 
   def create_default_categories
-    I18n.t("default_categories").each do |kind, names|
-      names.each { |name| categories.create!(name: name, kind: kind) }
+    I18n.t("default_categories").each do |kind, items|
+      items.each do |key, name|
+        categories.create!(kind: kind, key: key, name: name)
+      end
     end
   end
 end

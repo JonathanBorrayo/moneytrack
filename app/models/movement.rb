@@ -11,6 +11,7 @@ class Movement < ApplicationRecord
   validate :category_belongs_to_user
 
   scope :recent, -> { order(occurred_on: :desc, created_at: :desc) }
+  scope :in_month, ->(date) { where(occurred_on: date.all_month) }
 
   private
 
@@ -20,7 +21,5 @@ class Movement < ApplicationRecord
 
   def category_belongs_to_user
     errors.add(:category, :invalid) if category && category.user_id != user_id
-  end
-
-  scope :in_month, ->(date) { where(occurred_on: date.all_month) }
+  end  
 end

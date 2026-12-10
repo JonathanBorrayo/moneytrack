@@ -5,4 +5,8 @@ class Category < ApplicationRecord
   enum :kind, { expense: 0, income: 1 }
 
   validates :name, presence: true, uniqueness: { scope: [:user_id, :kind] }
+
+  def display_name
+    key.present? ? I18n.t("default_categories.#{kind}.#{key}") : name
+  end
 end

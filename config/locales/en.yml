@@ -24,12 +24,22 @@ en:
       title: "Movements"
       new: "New movement"
       empty: "You have no movements yet."
-    new:
-      title: "New movement"
+      edit: "Edit"
+      delete: "Delete"
+      confirm: "Are you sure you want to delete this movement?"
+    form:
       choose: "Choose a category"
       save: "Save"
+    new:
+      title: "New movement"
+    edit:
+      title: "Edit movement"
     create:
       created: "Movement saved."
+    update:
+      updated: "Movement updated."
+    destroy:
+      destroyed: "Movement deleted."
   kinds:
     expense: "Expenses"
     income: "Income"

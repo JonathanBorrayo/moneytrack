@@ -6,12 +6,18 @@
   <% @movements.each do |m| %>
     <div class="flex items-center justify-between px-6 py-4">
       <div>
-        <p class="font-medium"><%= m.category.name %></p>
+        <p class="font-medium"><%= m.category.display_name %></p>
         <p class="text-sm text-slate-500"><%= l(m.occurred_on, format: :long) %><%= " · #{m.note}" if m.note.present? %></p>
       </div>
-      <p class="font-semibold <%= m.income? ? "text-emerald-600" : "text-rose-600" %>">
-        <%= m.income? ? "+" : "−" %><%= number_to_currency(m.amount) %>
-      </p>
+      <div class="flex items-center gap-4">
+        <p class="font-semibold <%= m.income? ? "text-emerald-600" : "text-rose-600" %>">
+          <%= m.income? ? "+" : "−" %><%= number_to_currency(m.amount) %>
+        </p>
+        <%= link_to t(".edit"), edit_movement_path(m), class: "text-sm text-slate-500 hover:text-slate-900" %>
+        <%= button_to t(".delete"), m, method: :delete,
+              form: { data: { turbo_confirm: t(".confirm") } },
+              class: "cursor-pointer text-sm text-slate-500 hover:text-red-600" %>
+      </div>
     </div>
   <% end %>
   <% if @movements.empty? %>
