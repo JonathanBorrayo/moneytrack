@@ -5,6 +5,7 @@ class MovementsController < ApplicationController
     @month = selected_month
     @movements = current_user.movements.includes(:category).in_month(@month).recent
     @movements = @movements.where(category_id: params[:category_id]) if params[:category_id].present?
+    @movements = @movements.where(kind: params[:kind]) if Movement.kinds.key?(params[:kind])
   end
 
   def new
