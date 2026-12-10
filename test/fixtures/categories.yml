@@ -6,3 +6,8 @@ ana_salary:
   user: ana
   name: Salario
   kind: income
+
+beto_food:
+  user: beto
+  name: Comida
+  kind: expense
