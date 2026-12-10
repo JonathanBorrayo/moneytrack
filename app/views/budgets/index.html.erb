@@ -1,0 +1,29 @@
+<div class="mb-6 flex items-center justify-between">
+  <h1 class="text-2xl font-semibold"><%= t(".title") %></h1>
+  <%= link_to t(".new"), new_budget_path(month: @month.strftime("%Y-%m")),
+        class: "rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700" %>
+</div>
+
+<div class="mb-6 flex items-center gap-3">
+  <%= link_to "←", budgets_path(month: @month.prev_month.strftime("%Y-%m")), class: "rounded-lg px-3 py-2 hover:bg-slate-100" %>
+  <span class="font-medium"><%= l(@month, format: "%B %Y").capitalize %></span>
+  <%= link_to "→", budgets_path(month: @month.next_month.strftime("%Y-%m")), class: "rounded-lg px-3 py-2 hover:bg-slate-100" %>
+</div>
+
+<div class="card divide-y divide-slate-100 p-0">
+  <% @budgets.each do |b| %>
+    <div class="flex items-center justify-between px-6 py-4">
+      <p class="font-medium"><%= b.category ? b.category.display_name : t(".total") %></p>
+      <div class="flex items-center gap-4">
+        <p class="font-semibold"><%= number_to_currency(b.amount) %></p>
+        <%= link_to t(".edit"), edit_budget_path(b), class: "text-sm text-slate-500 hover:text-slate-900" %>
+        <%= button_to t(".delete"), b, method: :delete,
+              form: { data: { turbo_confirm: t(".confirm") } },
+              class: "cursor-pointer text-sm text-slate-500 hover:text-red-600" %>
+      </div>
+    </div>
+  <% end %>
+  <% if @budgets.empty? %>
+    <p class="px-6 py-10 text-center text-sm text-slate-500"><%= t(".empty") %></p>
+  <% end %>
+</div>

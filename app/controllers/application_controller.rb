@@ -27,4 +27,10 @@ class ApplicationController < ActionController::Base
     lang = request.env["HTTP_ACCEPT_LANGUAGE"].to_s.scan(/^[a-z]{2}/).first
     lang if I18n.available_locales.map(&:to_s).include?(lang)
   end
+
+  def selected_month
+      Date.strptime(params[:month], "%Y-%m")
+  rescue TypeError, Date::Error
+      Date.current
+  end
 end

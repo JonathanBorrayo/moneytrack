@@ -1,0 +1,19 @@
+<%= form_with model: @budget, class: "space-y-4" do |f| %>
+  <% if @budget.errors.any? %>
+    <ul class="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800">
+      <% @budget.errors.full_messages.each do |msg| %><li><%= msg %></li><% end %>
+    </ul>
+  <% end %>
+  <%= f.hidden_field :month %>
+  <p class="text-sm text-slate-500"><%= l(@budget.month, format: "%B %Y").capitalize %></p>
+  <div>
+    <%= f.label :category_id, class: "label" %>
+    <%= f.collection_select :category_id, current_user.categories.expense.order(:name), :id, :display_name,
+          { include_blank: t("budgets.form.total") }, class: "input" %>
+  </div>
+  <div>
+    <%= f.label :amount, class: "label" %>
+    <%= f.number_field :amount, step: 0.01, min: 0.01, class: "input" %>
+  </div>
+  <%= f.submit t("budgets.form.save"), class: "btn-primary" %>
+<% end %>

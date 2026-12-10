@@ -27,7 +27,9 @@
     <nav class="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
       <%= link_to "MoneyTrack", root_path, class: "text-lg font-semibold" %>
       <div class="text-sm text-slate-500">
-        <% if user_signed_in? %><%= link_to t("movements.index.title"), movements_path, class: "mr-4" %><% end %>
+        <% if user_signed_in? %>
+        <%= link_to t("movements.index.title"), movements_path, class: "mr-4" %><% end %>
+        <%= link_to t("budgets.index.title"), budgets_path, class: "mr-4" %>
         <%= link_to "ES", url_for(locale: :es) %> · <%= link_to "EN", url_for(locale: :en) %>
       </div>
     </nav>

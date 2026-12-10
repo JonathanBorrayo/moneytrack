@@ -24,6 +24,7 @@ en:
       user: "User"
       category: "Category"
       movement: "Movement"
+      budget: "Budget"
     attributes:
       user:
         name: "Name"
@@ -33,6 +34,11 @@ en:
         amount: "Amount"
         occurred_on: "Date"
         note: "Note"
+      budget:
+        category: "Category"
+        category_id: "Category"
+        amount: "Amount"
+        month: "Month"
   movements:
     index:
       title: "Movements"
@@ -56,6 +62,28 @@ en:
       updated: "Movement updated."
     destroy:
       destroyed: "Movement deleted."
+  budgets:
+    index:
+      title: "Budget"
+      new: "New budget"
+      total: "Total monthly budget"
+      empty: "You have no budget for this month."
+      edit: "Edit"
+      delete: "Delete"
+      confirm: "Are you sure you want to delete this budget?"
+    form:
+      total: "Monthly total (all categories)"
+      save: "Save"
+    new:
+      title: "New budget"
+    edit:
+      title: "Edit budget"
+    create:
+      created: "Budget saved."
+    update:
+      updated: "Budget updated."
+    destroy:
+      destroyed: "Budget deleted."
   kinds:
     expense: "Expenses"
     income: "Income"

@@ -38,9 +38,9 @@ class MovementsController < ApplicationController
 
   private
 
-    def selected_month
+  def selected_month
       Date.strptime(params[:month], "%Y-%m")
-    rescue TypeError, Date::Error
+  rescue TypeError, Date::Error
       Date.current
   end
 

@@ -3,6 +3,9 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable
 
   has_many :movements, dependent: :destroy
+  has_many :movements, dependent: :destroy
+  has_many :budgets, dependent: :destroy
+  has_many :categories, dependent: :destroy
   has_many :categories, dependent: :destroy
 
   validates :name, presence: true
