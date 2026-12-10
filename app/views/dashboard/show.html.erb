@@ -37,3 +37,14 @@
     <p class="text-sm text-slate-500"><%= t(".no_budget") %></p>
   <% end %>
 </div>
+
+<div class="mt-8 card">
+  <h2 class="mb-4 text-lg font-semibold"><%= t(".by_category") %></h2>
+  <% if @expenses_by_category.any? %>
+    <%= pie_chart @expenses_by_category, donut: true, legend: "right", height: "280px",
+          prefix: "$", thousands: ",", decimal: ".", round: 2, zeros: true,
+          colors: ["#0f172a", "#f97316", "#0ea5e9", "#8b5cf6", "#14b8a6", "#ef4444", "#eab308", "#64748b"] %>
+  <% else %>
+    <p class="text-sm text-slate-500"><%= t(".no_expenses") %></p>
+  <% end %>
+</div>

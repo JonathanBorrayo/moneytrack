@@ -7,6 +7,8 @@ en:
       balance: "Balance"
       sign_out: "Sign out"
       budget_title: "This month's budget"
+      by_category: "Expenses by category"
+      no_expenses: "No expenses recorded this month yet."
       no_budget: "You haven't set a budget for this month yet."
       define_budget: "Set budget"
   default_categories:

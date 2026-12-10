@@ -7,6 +7,8 @@ es:
       balance: "Balance"
       sign_out: "Cerrar sesión"
       budget_title: "Presupuesto del mes"
+      by_category: "Gastos por categoría"
+      no_expenses: "Aún no registras gastos este mes."
       no_budget: "Aún no defines tu presupuesto de este mes."
       define_budget: "Definir presupuesto"
   default_categories:
