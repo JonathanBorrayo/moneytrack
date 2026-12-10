@@ -6,20 +6,24 @@ es:
       expenses: "Gastos"
       balance: "Balance"
       sign_out: "Cerrar sesión"
-    default_categories:
-      expense:
-        food: "Comida"
-        transport: "Transporte"
-        housing: "Vivienda"
-        utilities: "Servicios"
-        health: "Salud"
-        entertainment: "Entretenimiento"
-        other_expense: "Otros gastos"
+  default_categories:
+    expense:
+      food: "Comida"
+      transport: "Transporte"
+      housing: "Vivienda"
+      utilities: "Servicios"
+      health: "Salud"
+      entertainment: "Entretenimiento"
+      other_expense: "Otros gastos"
     income:
       salary: "Salario"
       sales: "Ventas"
       other_income: "Otros ingresos"
   activerecord:
+    models:
+      user: "Usuario"
+      category: "Categoría"
+      movement: "Movimiento"
     attributes:
       user:
         name: "Nombre"
@@ -29,14 +33,6 @@ es:
         amount: "Monto"
         occurred_on: "Fecha"
         note: "Nota"
-  number:
-    currency:
-      format:
-        unit: "$"
-        format: "%u%n"
-        separator: "."
-        delimiter: ","
-        precision: 2
   movements:
     index:
       title: "Movimientos"
@@ -48,18 +44,24 @@ es:
     form:
       choose: "Elige una categoría"
       save: "Guardar"
+    new:
+      title: "Nuevo movimiento"
     edit:
       title: "Editar movimiento"
+    create:
+      created: "Movimiento guardado."
     update:
       updated: "Movimiento actualizado."
     destroy:
       destroyed: "Movimiento eliminado."
-    new:
-      title: "Nuevo movimiento"
-      choose: "Elige una categoría"
-      save: "Guardar"
-    create:
-      created: "Movimiento guardado."
   kinds:
     expense: "Gastos"
     income: "Ingresos"
+  number:
+    currency:
+      format:
+        unit: "$"
+        format: "%u%n"
+        separator: "."
+        delimiter: ","
+        precision: 2

@@ -7,9 +7,23 @@ en:
       balance: "Balance"
       sign_out: "Sign out"
   default_categories:
-    expense: ["Food", "Transport", "Housing", "Utilities", "Health", "Entertainment", "Other expenses"]
-    income: ["Salary", "Sales", "Other income"]
+    expense:
+      food: "Food"
+      transport: "Transport"
+      housing: "Housing"
+      utilities: "Utilities"
+      health: "Health"
+      entertainment: "Entertainment"
+      other_expense: "Other expenses"
+    income:
+      salary: "Salary"
+      sales: "Sales"
+      other_income: "Other income"
   activerecord:
+    models:
+      user: "User"
+      category: "Category"
+      movement: "Movement"
     attributes:
       user:
         name: "Name"
