@@ -6,6 +6,9 @@ es:
       expenses: "Gastos"
       balance: "Balance"
       sign_out: "Cerrar sesión"
+      budget_title: "Presupuesto del mes"
+      no_budget: "Aún no defines tu presupuesto de este mes."
+      define_budget: "Definir presupuesto"
   default_categories:
     expense:
       food: "Comida"
@@ -84,6 +87,11 @@ es:
       updated: "Presupuesto actualizado."
     destroy:
       destroyed: "Presupuesto eliminado."
+    progress:
+      total: "Total del mes"
+      of: "%{spent} de %{amount}"
+      left: "Te quedan %{amount}"
+      over: "Te pasaste por %{amount}"
   kinds:
     expense: "Gastos"
     income: "Ingresos"

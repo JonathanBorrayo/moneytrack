@@ -6,6 +6,9 @@ en:
       expenses: "Expenses"
       balance: "Balance"
       sign_out: "Sign out"
+      budget_title: "This month's budget"
+      no_budget: "You haven't set a budget for this month yet."
+      define_budget: "Set budget"
   default_categories:
     expense:
       food: "Food"
@@ -84,6 +87,11 @@ en:
       updated: "Budget updated."
     destroy:
       destroyed: "Budget deleted."
+    progress:
+      total: "Monthly total"
+      of: "%{spent} of %{amount}"
+      left: "%{amount} left"
+      over: "%{amount} over budget"
   kinds:
     expense: "Expenses"
     income: "Income"

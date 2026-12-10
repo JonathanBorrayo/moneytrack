@@ -11,6 +11,20 @@ class Budget < ApplicationRecord
 
   scope :for_month, ->(date) { where(month: date.beginning_of_month) }
 
+  def spent
+    movements = user.movements.expense.in_month(month)
+    movements = movements.where(category_id: category_id) if category_id
+    movements.sum(:amount)
+  end
+
+  def remaining
+    amount - spent
+  end
+
+  def percent
+    (spent / amount * 100).round
+  end
+
   private
 
   def category_is_own_expense

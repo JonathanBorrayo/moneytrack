@@ -1,0 +1,20 @@
+<% percent = budget.percent %>
+<% bar_color = percent > 100 ? "bg-rose-500" : percent >= 80 ? "bg-amber-400" : "bg-emerald-500" %>
+<div>
+  <div class="flex items-baseline justify-between gap-4">
+    <p class="font-medium"><%= budget.category ? budget.category.display_name : t("budgets.progress.total") %></p>
+    <p class="text-sm text-slate-500">
+      <%= t("budgets.progress.of", spent: number_to_currency(budget.spent), amount: number_to_currency(budget.amount)) %>
+    </p>
+  </div>
+  <div class="mt-2 h-2 overflow-hidden rounded-full bg-slate-100">
+    <div class="h-full rounded-full <%= bar_color %>" style="width: <%= [percent, 100].min %>%"></div>
+  </div>
+  <p class="mt-1 text-xs <%= budget.remaining.negative? ? "text-rose-600" : "text-slate-500" %>">
+    <% if budget.remaining.negative? %>
+      <%= t("budgets.progress.over", amount: number_to_currency(-budget.remaining)) %>
+    <% else %>
+      <%= t("budgets.progress.left", amount: number_to_currency(budget.remaining)) %>
+    <% end %>
+  </p>
+</div>

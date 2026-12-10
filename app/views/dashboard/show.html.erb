@@ -21,3 +21,19 @@
     <p class="mt-2 text-2xl font-semibold"><%= number_to_currency(@balance) %></p>
   </div>
 </div>
+
+<div class="mt-8 card">
+  <div class="mb-4 flex items-center justify-between">
+    <h2 class="text-lg font-semibold"><%= t(".budget_title") %></h2>
+    <%= link_to t(".define_budget"), budgets_path, class: "link text-sm" %>
+  </div>
+  <% if @budgets.any? %>
+    <div class="space-y-5">
+      <% @budgets.each do |budget| %>
+        <%= render "budgets/progress", budget: budget %>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="text-sm text-slate-500"><%= t(".no_budget") %></p>
+  <% end %>
+</div>

@@ -38,12 +38,6 @@ class MovementsController < ApplicationController
 
   private
 
-  def selected_month
-      Date.strptime(params[:month], "%Y-%m")
-  rescue TypeError, Date::Error
-      Date.current
-  end
-
   def set_movement
     @movement = current_user.movements.find(params[:id])
   end

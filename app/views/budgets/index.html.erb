@@ -12,14 +12,14 @@
 
 <div class="card divide-y divide-slate-100 p-0">
   <% @budgets.each do |b| %>
-    <div class="flex items-center justify-between px-6 py-4">
-      <p class="font-medium"><%= b.category ? b.category.display_name : t(".total") %></p>
-      <div class="flex items-center gap-4">
-        <p class="font-semibold"><%= number_to_currency(b.amount) %></p>
+    <div class="flex items-center px-6 py-4">
+      <div class="flex-1"><%= render "budgets/progress", budget: b %>
+        <div class="ml-6 flex items-center gap-4">
         <%= link_to t(".edit"), edit_budget_path(b), class: "text-sm text-slate-500 hover:text-slate-900" %>
         <%= button_to t(".delete"), b, method: :delete,
               form: { data: { turbo_confirm: t(".confirm") } },
               class: "cursor-pointer text-sm text-slate-500 hover:text-red-600" %>
+        </div>
       </div>
     </div>
   <% end %>
